@@ -3,8 +3,8 @@
 import os
 import shutil
 
-from .Hashing import GetFileHash
-from .Parser import GetArguments
+from doubdel.modules.Hashing import GetFileHash
+from doubdel.modules.Parser import GetArguments
 
 def Main():
     arguments = GetArguments()
@@ -19,8 +19,7 @@ def Main():
 
     sourceDirectory = os.path.abspath(sourceDirectory)
     fileList = os.listdir(sourceDirectory)
-
-    RemoveDuplicates(sourceDirectory, destinationDirectory, fileList)
+    RemoveDuplicates(sourceDirectory, destinationDirectory, fileList, arguments.r)
 
 def ValidDirectory(dir):
     valid = True
@@ -35,18 +34,25 @@ def ValidDirectory(dir):
     return valid
 
 
-def RemoveDuplicates(source, dest, files):
+def RemoveDuplicates(source, dest, files, recurse):
     hashList = []
+    print(files)
     for file in files:
         filePath = source + "/" + file
+        if (os.path.isdir(filePath)):
+            if (recurse):
+                RemoveDuplicates(source, dest, os.listdir(filePath), recurse)
+            else:
+                print(f"{filePath} is a directory and -r not specified, skipping")
+                continue
+        
         hsh = GetFileHash(filePath)
         
         if hsh in hashList:
+            print(f"{file} is a duplicate with hash {hsh}")
             if (dest == ""):
                 os.remove(filePath)
             else:
                 shutil.move(filePath, dest)
         else:
             hashList.append(hsh)
-
-Main()

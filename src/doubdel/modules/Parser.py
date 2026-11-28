@@ -18,6 +18,8 @@ def CreateParser():
     if (not decidingArgs.delete):
         mainParser.add_argument('destination', type=str, help="The destination directory for duplicate files to be moved to")
 
+    mainParser.add_argument('-r', help='Recurse through directorys', action='store_true')
+
     return mainParser
 
 

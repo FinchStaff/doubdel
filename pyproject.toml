@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "doubdel"
-version = "2026.0.2"
+version = "2026.0.3"
 authors = [
     { name="Finch", email="hayhurstmaster12@gmail.com" },
 ]
