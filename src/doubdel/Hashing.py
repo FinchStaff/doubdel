@@ -9,6 +9,7 @@ def GetFileHash(filePath):
     hashAlg = hashlib.sha256()
     file = open(filePath, "rb")
     HashFile(hashAlg, file)
+    file.close()
     return hashAlg.hexdigest()
 
 def HashFile(hashAlg, file):
