@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doubdel"
+version = "2026.0.2"
+authors = [
+    { name="Finch", email="hayhurstmaster12@gmail.com" },
+]
+description = "A CLI tool for linux that removes duplicate files from a directory"
+readme = "README.md"
+requires-python = ">=3.14"
+classifiers = [
+    "Development Status :: 4 - Beta",
+]
+
+
+[project.scripts]
+doubdel = "doubdel.removeDupes:Main"
