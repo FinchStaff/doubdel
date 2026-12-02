@@ -34,14 +34,16 @@ def ValidDirectory(dir):
     return valid
 
 
-def RemoveDuplicates(source, dest, files, recurse):
-    hashList = []
+def RemoveDuplicates(source, dest, files, recurse, hashList = []):
     print(files)
+    duplicateNumber = 1
     for file in files:
+
         filePath = source + "/" + file
         if (os.path.isdir(filePath)):
             if (recurse):
-                RemoveDuplicates(source, dest, os.listdir(filePath), recurse)
+                RemoveDuplicates(filePath, dest, os.listdir(filePath), recurse, hashList)
+                continue
             else:
                 print(f"{filePath} is a directory and -r not specified, skipping")
                 continue
@@ -53,6 +55,10 @@ def RemoveDuplicates(source, dest, files, recurse):
             if (dest == ""):
                 os.remove(filePath)
             else:
-                shutil.move(filePath, dest)
+                movePath = dest
+                if (os.path.exists(dest + "/" + file)):
+                    movePath = movePath + "/" + f"{file}_{duplicateNumber}"
+                    duplicateNumber += 1
+                shutil.move(filePath, movePath)
         else:
             hashList.append(hsh)
